@@ -157,6 +157,7 @@ export default config({
           ],
           defaultValue: "landscape",
         }),
+        date: fields.date({ label: "Date added", description: "Google needs this to list the video in search results.", defaultValue: { kind: "today" } }),
         duration: fields.text({ label: "Length", description: "Minutes and seconds, like 1:30." }),
         description: fields.text({
           label: "Project description",

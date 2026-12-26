@@ -4,9 +4,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { CallToAction } from "@/components/site/call-to-action";
+import { JsonLd } from "@/components/site/json-ld";
 import { Player } from "@/components/site/player";
 import { getProjects, paragraphs, toCard } from "@/lib/content";
+import { siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { seconds } from "@/lib/video";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,7 +27,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: project.title,
     description: project.summary,
     alternates: { canonical: `/work/${slug}` },
-    ...(project.poster ? { openGraph: { images: [project.poster] } } : {}),
   };
 }
 
@@ -35,6 +37,7 @@ export default async function ProjectPage({ params }: Props) {
   if (index < 0) notFound();
   const project = projects[index];
   const next = projects[(index + 1) % projects.length];
+  const length = seconds(project.duration);
   const vertical = project.orientation === "vertical";
 
   const facts = [
@@ -48,6 +51,22 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
+      {project.video && project.poster && project.date && (
+        <JsonLd
+          data={{
+            "@type": "VideoObject",
+            name: project.title,
+            description: project.summary,
+            thumbnailUrl: new URL(project.poster, siteUrl).href,
+            uploadDate: `${project.date}T00:00:00Z`,
+            ...(length ? { duration: `PT${length}S` } : {}),
+            ...(project.video.kind === "file"
+              ? { contentUrl: new URL(project.video.src, siteUrl).href }
+              : { embedUrl: project.video.src }),
+            creator: { "@id": `${siteUrl}/#person` },
+          }}
+        />
+      )}
       <article className="wrap pt-8 pb-16 sm:pt-12 sm:pb-24">
         <Link
           href="/work"

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Sans } from "next/font/google";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
+import { JsonLd } from "@/components/site/json-ld";
 import { ReelsProvider } from "@/components/site/reels";
 import { getNav, getProjects, getSettings, toCard } from "@/lib/content";
 import { siteUrl } from "@/lib/site";
@@ -21,7 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(siteUrl),
     title: { default: `${brand} | ${name}, ${role}`, template: `%s | ${brand}` },
     description: seoDescription,
-    openGraph: { type: "website", siteName: brand, locale: "en_US" },
+    // "./" resolves to the address of whichever page is being shared.
+    openGraph: { type: "website", siteName: brand, locale: "en_US", url: "./" },
     twitter: { card: "summary_large_image" },
     ...(previewMode ? { robots: { index: false, follow: false } } : {}),
   };
@@ -31,9 +33,17 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const [settings, nav, projects] = await Promise.all([getSettings(), getNav(), getProjects()]);
   // Linked players (YouTube and similar) capture swipes, so only hosted files join the viewer.
   const reels = projects.filter((p) => p.orientation === "vertical" && p.video?.kind === "file").map(toCard);
+  const website = {
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    name: settings.brand,
+    url: siteUrl,
+    description: settings.seoDescription,
+    publisher: { "@id": `${siteUrl}/#person` },
+  };
   const person = {
-    "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${siteUrl}/#person`,
     name: settings.name,
     brand: { "@type": "Brand", name: settings.brand },
     jobTitle: settings.role,
@@ -62,10 +72,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <ReelsProvider projects={reels}>{children}</ReelsProvider>
         </main>
         <Footer />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={{ "@graph": [website, person] }} />
       </body>
     </html>
   );
