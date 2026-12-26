@@ -1,0 +1,20 @@
+title: "D'creativs"
+isSample: false
+featured: true
+order: 2
+category: promotional
+client: "D'creativs"
+year: ''
+summary: "A short promo introducing a tech team for large businesses in Aba."
+videoFile: /videos/dcreativs-tech-team/video.mp4
+thumbnail: /images/projects/dcreativs-tech-team/thumbnail.jpg
+orientation: vertical
+duration: '1:12'
+description: "One presenter at a desk, supported by captions, cutaway images and animated graphics that appear as each point is made."
+role:
+  - Editing
+  - Captions
+  - Motion graphics
+tools: []
+outcomes: []
+proof: []

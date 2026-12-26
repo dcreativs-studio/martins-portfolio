@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *, .dark));
+
+/* A phone held sideways. */
+@custom-variant phone-landscape {
+  @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+    @slot;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: #c6a75e;
+  --color-midnight: #121417;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #121417;
+  --popover: #ffffff;
+  --popover-foreground: #121417;
+  --primary: #121417;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f3;
+  --secondary-foreground: #121417;
+  --muted: #f4f4f3;
+  --muted-foreground: #5c6066;
+  --accent: #f4f4f3;
+  --accent-foreground: #121417;
+  --destructive: #b3261e;
+  --border: #e3e3e1;
+  --input: #8c9096;
+  --ring: #c6a75e;
+}
+
+/* Midnight sections. Gold passes contrast here, so it becomes the primary. */
+.dark {
+  --background: #121417;
+  --foreground: #ffffff;
+  --popover: #121417;
+  --popover-foreground: #ffffff;
+  --primary: #c6a75e;
+  --primary-foreground: #121417;
+  --secondary: #1d2025;
+  --secondary-foreground: #ffffff;
+  --muted: #1d2025;
+  --muted-foreground: #a9adb4;
+  --accent: #1d2025;
+  --accent-foreground: #ffffff;
+  --destructive: #ff8a80;
+  --border: #2c3037;
+  --input: #6f747d;
+  --ring: #c6a75e;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #c6a75e;
+    color: #121417;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+/* Headlines use the narrower cut of Instrument Sans. */
+@utility display {
+  font-stretch: 85%;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+/* Timeline ruler: a tall mark every fifth tick. */
+@utility ruler {
+  background-image:
+    linear-gradient(to right, #6f747d 1px, transparent 1px),
+    linear-gradient(to right, #3a3f47 1px, transparent 1px);
+  background-size:
+    60px 10px,
+    12px 5px;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+}
+
+.prose-post {
+  @apply text-lg leading-relaxed;
+  & > * + * {
+    margin-top: 1.25em;
+  }
+  & h2,
+  & h3 {
+    @apply text-2xl leading-tight font-semibold tracking-tight;
+    margin-top: 2em;
+  }
+  & h3 {
+    @apply text-xl;
+  }
+  & a {
+    @apply underline decoration-gold decoration-2 underline-offset-4;
+  }
+  & ul {
+    @apply list-disc pl-6;
+  }
+  & ol {
+    @apply list-decimal pl-6;
+  }
+  & li + li {
+    margin-top: 0.4em;
+  }
+  & blockquote {
+    @apply border-l-2 border-gold pl-5 text-muted-foreground;
+  }
+  & img {
+    @apply h-auto w-full rounded-lg;
+  }
+  & pre {
+    @apply overflow-x-auto rounded-lg bg-muted p-4 text-sm;
+  }
+}

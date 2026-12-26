@@ -1,0 +1,19 @@
+title: "Captioned piece to camera"
+isSample: false
+featured: false
+order: 9
+category: to-camera
+client: ''
+year: ''
+summary: "One presenter, bold captions and changes in framing to hold attention."
+videoFile: /videos/captioned-talk/video.mp4
+thumbnail: /images/projects/captioned-talk/thumbnail.jpg
+orientation: landscape
+duration: '1:27'
+description: "A talking-head edit that uses large captions and punch-ins to keep a single-camera recording moving."
+role:
+  - Editing
+  - Captions
+tools: []
+outcomes: []
+proof: []

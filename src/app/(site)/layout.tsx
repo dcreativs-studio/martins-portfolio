@@ -1,0 +1,71 @@
+import type { Metadata, Viewport } from "next";
+import { Instrument_Sans } from "next/font/google";
+import { Footer } from "@/components/site/footer";
+import { Header } from "@/components/site/header";
+import { ReelsProvider } from "@/components/site/reels";
+import { getNav, getProjects, getSettings, toCard } from "@/lib/content";
+import { siteUrl } from "@/lib/site";
+import "../globals.css";
+
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-instrument",
+});
+
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { name, role, seoDescription, previewMode } = await getSettings();
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: `${name} | ${role}`, template: `%s | ${name}` },
+    description: seoDescription,
+    openGraph: { type: "website", siteName: name, locale: "en_US" },
+    twitter: { card: "summary_large_image" },
+    ...(previewMode ? { robots: { index: false, follow: false } } : {}),
+  };
+}
+
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const [settings, nav, projects] = await Promise.all([getSettings(), getNav(), getProjects()]);
+  // Linked players (YouTube and similar) capture swipes, so only hosted files join the viewer.
+  const reels = projects.filter((p) => p.orientation === "vertical" && p.video?.kind === "file").map(toCard);
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: settings.name,
+    jobTitle: settings.role,
+    description: settings.seoDescription,
+    url: siteUrl,
+    ...(settings.portrait ? { image: `${siteUrl}${settings.portrait}` } : {}),
+    sameAs: settings.socials.map((s) => s.url),
+  };
+
+  return (
+    <html lang="en" className={instrument.variable} data-scroll-behavior="smooth">
+      <body className="flex min-h-dvh flex-col">
+        <a
+          href="#main"
+          className="sr-only z-50 bg-gold p-3 text-midnight focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
+          Skip to content
+        </a>
+        {settings.previewMode && (
+          <p className="bg-gold px-5 py-2 text-center text-sm text-midnight">
+            Preview mode: sample content is showing.
+          </p>
+        )}
+        <Header name={settings.name} nav={nav} />
+        <main id="main" className="flex-1">
+          <ReelsProvider projects={reels}>{children}</ReelsProvider>
+        </main>
+        <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }}
+        />
+      </body>
+    </html>
+  );
+}

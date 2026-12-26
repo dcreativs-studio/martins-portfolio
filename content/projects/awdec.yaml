@@ -1,0 +1,18 @@
+title: "AWDEC"
+isSample: false
+featured: true
+order: 3
+category: event-coverage
+client: "AWDEC"
+year: ''
+summary: "Vertical event highlights, with speakers on stage and the audience in the hall."
+videoFile: /videos/awdec/video.mp4
+thumbnail: /images/projects/awdec/thumbnail.jpg
+orientation: vertical
+duration: '2:01'
+description: "An event film cut for vertical viewing, moving between the speakers, the stage screen and the audience."
+role:
+  - Editing
+tools: []
+outcomes: []
+proof: []
