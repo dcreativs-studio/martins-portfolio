@@ -16,12 +16,12 @@ const instrument = Instrument_Sans({
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { name, role, seoDescription, previewMode } = await getSettings();
+  const { brand, name, role, seoDescription, previewMode } = await getSettings();
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: `${name} | ${role}`, template: `%s | ${name}` },
+    title: { default: `${brand} | ${name}, ${role}`, template: `%s | ${brand}` },
     description: seoDescription,
-    openGraph: { type: "website", siteName: name, locale: "en_US" },
+    openGraph: { type: "website", siteName: brand, locale: "en_US" },
     twitter: { card: "summary_large_image" },
     ...(previewMode ? { robots: { index: false, follow: false } } : {}),
   };
@@ -35,6 +35,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     "@context": "https://schema.org",
     "@type": "Person",
     name: settings.name,
+    brand: { "@type": "Brand", name: settings.brand },
     jobTitle: settings.role,
     description: settings.seoDescription,
     url: siteUrl,
@@ -56,7 +57,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
             Preview mode: sample content is showing.
           </p>
         )}
-        <Header name={settings.name} nav={nav} />
+        <Header brand={settings.brand} nav={nav} />
         <main id="main" className="flex-1">
           <ReelsProvider projects={reels}>{children}</ReelsProvider>
         </main>

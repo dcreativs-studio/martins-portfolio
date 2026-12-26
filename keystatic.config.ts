@@ -30,7 +30,7 @@ const isSample = fields.checkbox({
 export default config({
   storage: repo ? { kind: "github", repo } : { kind: "local" },
   ui: {
-    brand: { name: "Martins Chukwuma" },
+    brand: { name: "Okonta" },
     navigation: {
       Work: ["projects", "categories"],
       "Social proof": ["testimonials", "clients"],
@@ -49,7 +49,12 @@ export default config({
             "Shows sample entries and 'to be added' notes, and hides the site from search engines. Turn OFF before launch.",
           defaultValue: true,
         }),
-        name: fields.text({ label: "Name", validation: { isRequired: true } }),
+        brand: fields.text({
+          label: "Brand name",
+          description: "Shown as the logo, in the footer, in browser tabs and on shared links.",
+          validation: { isRequired: true },
+        }),
+        name: fields.text({ label: "Your name", validation: { isRequired: true } }),
         role: fields.text({ label: "Professional title" }),
         intro: fields.text({ label: "Homepage introduction", multiline: true }),
         portrait: image("Professional photograph", "site", "Portrait orientation works best (4:5)."),

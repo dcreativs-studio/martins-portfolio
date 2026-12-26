@@ -1,4 +1,4 @@
-# Martins Chukwuma: portfolio
+# Okonta: portfolio of Martins Chukwuma
 
 Next.js, React, Tailwind CSS, shadcn/ui and Motion. Content is edited in a visual
 editor (Keystatic) and stored as files in `content/` and `public/images/`.

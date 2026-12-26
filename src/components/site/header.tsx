@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 type NavLink = { href: string; label: string };
 
-export function Header({ name, nav }: { name: string; nav: NavLink[] }) {
+export function Header({ brand, nav }: { brand: string; nav: NavLink[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -32,7 +32,7 @@ export function Header({ name, nav }: { name: string; nav: NavLink[] }) {
     <header className="sticky top-0 z-40 border-b bg-background">
       <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
         <Link href="/" className="flex min-h-11 items-center text-lg font-semibold tracking-tight">
-          {name}
+          {brand}
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">

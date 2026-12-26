@@ -8,8 +8,10 @@ export async function Footer() {
     <footer className="dark border-t bg-background text-foreground">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="text-lg font-semibold tracking-tight">{settings.name}</p>
-          <p className="mt-1 text-muted-foreground">{settings.role}</p>
+          <p className="text-lg font-semibold tracking-tight">{settings.brand}</p>
+          <p className="mt-1 text-muted-foreground">
+            {settings.name}, {settings.role}
+          </p>
         </div>
         <nav aria-label="Footer">
           <ul>
@@ -24,7 +26,7 @@ export async function Footer() {
         </nav>
         <ContactLinks />
       </div>
-      <div className="wrap pb-8 text-sm text-muted-foreground">© {settings.name}</div>
+      <div className="wrap pb-8 text-sm text-muted-foreground">© {settings.brand}</div>
     </footer>
   );
 }

@@ -6,7 +6,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const { name, role } = await getSettings();
+  const { brand, name, role } = await getSettings();
   return new ImageResponse(
     (
       <div
@@ -22,8 +22,8 @@ export default async function OpenGraphImage() {
         }}
       >
         <div style={{ width: 120, height: 6, background: "#c6a75e", marginBottom: 40 }} />
-        <div style={{ fontSize: 96, letterSpacing: -3, lineHeight: 1 }}>{name}</div>
-        <div style={{ fontSize: 44, marginTop: 24, color: "#a9adb4" }}>{role}</div>
+        <div style={{ fontSize: 96, letterSpacing: -3, lineHeight: 1 }}>{brand}</div>
+        <div style={{ fontSize: 44, marginTop: 24, color: "#a9adb4" }}>{`${name}, ${role}`}</div>
       </div>
     ),
     size,
