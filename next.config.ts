@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The contact action reads site settings at request time on Vercel.
-  outputFileTracingIncludes: { "/contact": ["./content/**/*"] },
+  // Pages rendered on request, like the 404 page and the contact form, read
+  // the content files on Vercel. The videos are served separately.
+  outputFileTracingIncludes: { "/**": ["./content/**/*"] },
+  outputFileTracingExcludes: { "/**": ["./public/videos/**/*", "./videos-original/**/*"] },
   // Let browsers keep videos for a week so replays and seeking stay quick.
   async headers() {
     return [
