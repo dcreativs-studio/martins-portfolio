@@ -22,7 +22,7 @@ export const getSettings = cache(async () => {
     ...settings,
     email: settings.email.trim(),
     whatsappUrl: digits ? `https://wa.me/${digits}` : null,
-    socials: settings.socials.filter((s): s is { label: string; url: string } =>
+    socials: settings.socials.filter((s): s is { label: string; handle: string; url: string } =>
       Boolean(s.label && s.url),
     ),
   };

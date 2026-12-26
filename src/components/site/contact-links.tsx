@@ -7,7 +7,7 @@ export async function ContactLinks({ large = false }: { large?: boolean }) {
   const links = [
     ...(whatsappUrl ? [{ label: "WhatsApp", detail: whatsapp, href: whatsappUrl }] : []),
     ...(email ? [{ label: "Email", detail: email, href: `mailto:${email}` }] : []),
-    ...socials.map((s) => ({ label: s.label, detail: "", href: s.url })),
+    ...socials.map((s) => ({ label: s.label, detail: s.handle, href: s.url })),
   ];
   const missing = previewMode
     ? [!whatsappUrl && "WhatsApp", !email && "Email", !socials.length && "Social links"].filter(Boolean)

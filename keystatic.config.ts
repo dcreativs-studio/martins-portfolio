@@ -66,6 +66,10 @@ export default config({
         socials: fields.array(
           fields.object({
             label: fields.text({ label: "Name", description: "Instagram, LinkedIn, YouTube..." }),
+            handle: fields.text({
+              label: "Handle",
+              description: "Shown beside the link on the contact page, for example @martins.growth.",
+            }),
             url: fields.url({ label: "Profile link" }),
           }),
           { label: "Social media links", itemLabel: (p) => p.fields.label.value || "Link" },
