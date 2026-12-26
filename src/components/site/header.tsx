@@ -7,6 +7,7 @@ import { MenuIcon, XIcon } from "lucide-react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { Wordmark } from "./logo";
 
 type NavLink = { href: string; label: string };
 
@@ -31,8 +32,8 @@ export function Header({ brand, nav }: { brand: string; nav: NavLink[] }) {
   return (
     <header className="sticky top-0 z-40 border-b bg-background">
       <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]">
-        <Link href="/" className="flex min-h-11 items-center text-lg font-semibold tracking-tight">
-          {brand}
+        <Link href="/" aria-label={`${brand} home`} className="flex min-h-11 items-center">
+          <Wordmark className="h-5 w-auto lg:h-[1.375rem]" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">

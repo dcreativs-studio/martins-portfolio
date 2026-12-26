@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getNav, getSettings } from "@/lib/content";
 import { ContactLinks } from "./contact-links";
+import { Wordmark } from "./logo";
 
 export async function Footer() {
   const [settings, nav] = await Promise.all([getSettings(), getNav()]);
@@ -8,8 +9,8 @@ export async function Footer() {
     <footer className="dark border-t bg-background text-foreground">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="text-lg font-semibold tracking-tight">{settings.brand}</p>
-          <p className="mt-1 text-muted-foreground">
+          <Wordmark className="h-8 w-auto" />
+          <p className="mt-5 text-muted-foreground">
             {settings.name}, {settings.role}
           </p>
         </div>

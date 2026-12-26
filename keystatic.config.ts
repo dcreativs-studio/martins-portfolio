@@ -51,7 +51,7 @@ export default config({
         }),
         brand: fields.text({
           label: "Brand name",
-          description: "Shown as the logo, in the footer, in browser tabs and on shared links.",
+          description: "Shown in browser tabs, search results and shared links. The logo itself is artwork, so it does not change with this.",
           validation: { isRequired: true },
         }),
         name: fields.text({ label: "Your name", validation: { isRequired: true } }),
